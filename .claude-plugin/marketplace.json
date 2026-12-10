@@ -39,8 +39,8 @@
     {
       "name": "construction-admin",
       "source": "./bundles/construction-admin",
-      "description": "Every Documents & Construction tool in one plugin: 31 skills, 7 agents and 17 commands for architecture practice.",
-      "version": "1.0.0-2de30f4c6bfa",
+      "description": "Every Documents & Construction tool in one plugin: 34 skills, 7 agents and 17 commands for architecture practice.",
+      "version": "1.0.0-645011466f64",
       "category": "bundle"
     },
     {
@@ -1147,6 +1147,27 @@
       "source": "./plugins/thread-reader",
       "description": "Read an email or message thread for what was actually decided",
       "version": "1.0.0-cb18c843e058",
+      "category": "skill"
+    },
+    {
+      "name": "to-excel",
+      "source": "./plugins/to-excel",
+      "description": "Put the tables on a drawing, PDF or photo into a clean Excel file",
+      "version": "1.0.0-2bcfd67ca01e",
+      "category": "skill"
+    },
+    {
+      "name": "to-list",
+      "source": "./plugins/to-list",
+      "description": "Turn every markup on a drawing into a clean, numbered to-do list",
+      "version": "1.0.0-db03722b47da",
+      "category": "skill"
+    },
+    {
+      "name": "to-ppt",
+      "source": "./plugins/to-ppt",
+      "description": "Turn a drawing set PDF into an easy-to-read PowerPoint, sheet by sheet",
+      "version": "1.0.0-fd87a4208afd",
       "category": "skill"
     },
     {

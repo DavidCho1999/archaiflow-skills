@@ -1,0 +1,11 @@
+{
+  "name": "to-excel",
+  "version": "1.0.0-2bcfd67ca01e",
+  "description": "Put the tables on a drawing, PDF or photo into a clean Excel file",
+  "homepage": "https://archaiflow.com/templates/skills/to-excel",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

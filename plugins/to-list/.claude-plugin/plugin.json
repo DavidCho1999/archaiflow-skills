@@ -1,0 +1,11 @@
+{
+  "name": "to-list",
+  "version": "1.0.0-db03722b47da",
+  "description": "Turn every markup on a drawing into a clean, numbered to-do list",
+  "homepage": "https://archaiflow.com/templates/skills/to-list",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

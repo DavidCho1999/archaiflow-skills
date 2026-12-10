@@ -1,6 +1,6 @@
 # Documents & Construction
 
-Every Documents & Construction tool in one plugin: 31 skills, 7 agents and 17 commands for architecture practice.
+Every Documents & Construction tool in one plugin: 34 skills, 7 agents and 17 commands for architecture practice.
 
 ## Skills
 
@@ -34,6 +34,9 @@ Every Documents & Construction tool in one plugin: 31 skills, 7 agents and 17 co
 - **Spec Review**: Audit a spec book for gaps and drawing coordination
 - **Submittal Log**: Build a submittal log from the spec book
 - **Submittal Review**: Review a shop drawing or product data against the documents
+- **To Excel**: Put the tables on a drawing, PDF or photo into a clean Excel file
+- **To List**: Turn every markup on a drawing into a clean, numbered to-do list
+- **To PPT**: Turn a drawing set PDF into an easy-to-read PowerPoint, sheet by sheet
 - **Value Engineering**: Sort a cost-cutting list into accept, alternate, and block
 
 ## Agents

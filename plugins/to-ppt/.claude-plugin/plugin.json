@@ -1,0 +1,11 @@
+{
+  "name": "to-ppt",
+  "version": "1.0.0-fd87a4208afd",
+  "description": "Turn a drawing set PDF into an easy-to-read PowerPoint, sheet by sheet",
+  "homepage": "https://archaiflow.com/templates/skills/to-ppt",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}
