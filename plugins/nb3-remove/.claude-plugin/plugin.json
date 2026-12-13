@@ -1,0 +1,11 @@
+{
+  "name": "nb3-remove",
+  "version": "1.0.0-045ff65b8410",
+  "description": "Take one object out",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-remove",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

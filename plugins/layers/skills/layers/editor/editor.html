@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Layers</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:#f6f5f1;color:#1d1d1d;display:grid;grid-template-columns:270px 1fr;height:100vh}
+aside{background:#fff;border-right:1px solid #e4e1da;display:flex;flex-direction:column;min-height:0}
+aside h1{font-size:15px;margin:14px 16px 4px}aside p.s{margin:0 16px 10px;font-size:12px;color:#777}
+#list{overflow:auto;flex:1;padding:0 8px 8px}
+.ly{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:14px}
+.ly:hover{background:#f3f2ee}.ly.on{background:#1d1d1d;color:#fff}
+.ly img{width:40px;height:30px;object-fit:contain;background:repeating-conic-gradient(#e7e7e7 0 25%,#fff 0 50%) 0 0/10px 10px;border-radius:4px}
+.ly .nm{flex:1}.ly .eye{border:0;background:none;cursor:pointer;font-size:13px;color:inherit;opacity:.7}
+.ly .mv{font-size:11px;color:#c96442}
+#panel{border-top:1px solid #e4e1da;padding:12px 14px}
+#panel label{font-size:12px;color:#777;display:block;margin-bottom:4px}
+#chg{width:100%;border:1px solid #d8d5cd;border-radius:8px;padding:8px 10px;font-size:14px}
+.row{display:flex;gap:6px;margin-top:8px}
+button.b{border:0;border-radius:8px;padding:9px 12px;font-weight:600;cursor:pointer;font-size:13px}
+.pri{background:#c96442;color:#fff;flex:1}.sec{background:#efeee9;color:#1d1d1d}
+#status{font-size:12px;color:#2d6e4a;margin-top:8px;min-height:16px}
+main{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;box-shadow:0 10px 40px rgba(0,0,0,.18);background:#fff}
+#stage img.l{position:absolute;user-select:none;-webkit-user-drag:none}
+#sel{position:absolute;border:2px solid #fff;outline:1px solid rgba(0,0,0,.35);pointer-events:none;display:none}
+.h{position:absolute;width:10px;height:10px;background:#fff;border:1px solid #888;margin:-5px 0 0 -5px}
+#tip{position:absolute;left:16px;bottom:14px;font-size:12px;color:#888}
+#todo{font-size:12px;color:#555;margin-top:8px;line-height:1.5}
+</style></head><body>
+<aside><h1>Layers</h1><p class="s" id="sub">Click a layer, drag it on the picture, or type a change.</p>
+<div id="list"></div>
+<div id="panel"><label for="chg">Change the selected layer</label>
+<input id="chg" placeholder="e.g. green velvet, walnut, remove">
+<div class="row"><button class="b sec" id="add">Add change</button><button class="b sec" id="reset">Reset</button></div>
+<div id="todo"></div>
+<div class="row"><button class="b pri" id="save">Save and tell Claude</button></div>
+<div id="status"></div></div></aside>
+<main><div id="stage"><div id="sel"></div></div><div id="tip">Drag to move. The gap fills from the background layer.</div></main>
+<script>
+const st = document.getElementById("stage"), sel = document.getElementById("sel");
+["0,0","50,0","100,0","0,50","100,50","0,100","50,100","100,100"].forEach(p=>{const [x,y]=p.split(",");const h=document.createElement("div");h.className="h";h.style.left=x+"%";h.style.top=y+"%";sel.appendChild(h)});
+let D, S = 1, cur = -1, L = [], changes = [];
+fetch("layers.json").then(r => r.json()).then(d => { D = d; build() });
+function build() {
+  const [W, H] = D.size, m = document.querySelector("main");
+  S = Math.min((m.clientWidth - 60) / W, (m.clientHeight - 60) / H, 1.4);
+  st.style.width = W * S + "px"; st.style.height = H * S + "px";
+  const bg = document.createElement("img"); bg.className = "l"; bg.src = D.background; Object.assign(bg.style, { left: 0, top: 0, width: W * S + "px", height: H * S + "px" }); st.insertBefore(bg, sel);
+  const list = document.getElementById("list");
+  D.layers.forEach((l, i) => {
+    const im = document.createElement("img"); im.className = "l"; im.src = l.file; im.dataset.i = i;
+    Object.assign(im.style, { left: l.x * S + "px", top: l.y * S + "px", width: l.w * S + "px", height: l.h * S + "px", cursor: "grab" });
+    st.insertBefore(im, sel);
+    const o = { l, im, dx: 0, dy: 0, hidden: false };
+    const row = document.createElement("div"); row.className = "ly";
+    row.innerHTML = `<img src="${l.file}"><span class="nm">${l.label}</span><span class="mv"></span><button class="eye" title="show or hide">hide</button>`;
+    row.onclick = e => { if (e.target.classList.contains("eye")) return; pick(i) };
+    row.querySelector(".eye").onclick = () => { o.hidden = !o.hidden; im.style.display = o.hidden ? "none" : ""; row.querySelector(".eye").textContent = o.hidden ? "show" : "hide"; mark(i) };
+    list.appendChild(row); o.row = row; L.push(o);
+    im.addEventListener("pointerdown", e => drag(e, i));
+  });
+  document.getElementById("sub").textContent = `${D.layers.length} layers. Click one, drag it on the picture, or type a change.`;
+}
+function pick(i) { cur = i; L.forEach((o, k) => o.row.classList.toggle("on", k === i)); place() }
+function place() { if (cur < 0) { sel.style.display = "none"; return } const o = L[cur]; Object.assign(sel.style, { display: "block", left: (o.l.x + o.dx) * S + "px", top: (o.l.y + o.dy) * S + "px", width: o.l.w * S + "px", height: o.l.h * S + "px" }) }
+function mark(i) { const o = L[i]; o.row.querySelector(".mv").textContent = [o.dx || o.dy ? "moved" : "", o.hidden ? "hidden" : "", changes.some(c => c.i === i) ? "change" : ""].filter(Boolean).join(" ") }
+function drag(e, i) {
+  e.preventDefault(); pick(i); const o = L[i], sx = e.clientX, sy = e.clientY, ox = o.dx, oy = o.dy; o.im.setPointerCapture(e.pointerId); o.im.style.cursor = "grabbing";
+  o.im.style.filter = "drop-shadow(0 12px 12px rgba(0,0,0,.35))";
+  const mv = ev => { o.dx = ox + (ev.clientX - sx) / S; o.dy = oy + (ev.clientY - sy) / S; o.im.style.left = (o.l.x + o.dx) * S + "px"; o.im.style.top = (o.l.y + o.dy) * S + "px"; place() };
+  const up = () => { o.im.removeEventListener("pointermove", mv); o.im.removeEventListener("pointerup", up); o.im.style.cursor = "grab"; o.im.style.filter = ""; mark(i) };
+  o.im.addEventListener("pointermove", mv); o.im.addEventListener("pointerup", up);
+}
+document.getElementById("add").onclick = () => { const v = document.getElementById("chg").value.trim(); if (cur < 0 || !v) return; changes = changes.filter(c => c.i !== cur); changes.push({ i: cur, label: L[cur].l.label, text: v }); document.getElementById("chg").value = ""; mark(cur); todo() };
+function todo() { document.getElementById("todo").innerHTML = changes.map(c => `&bull; ${c.label} &rarr; ${c.text}`).join("<br>") }
+document.getElementById("reset").onclick = () => { L.forEach((o, i) => { o.dx = o.dy = 0; o.hidden = false; o.im.style.display = ""; o.im.style.left = o.l.x * S + "px"; o.im.style.top = o.l.y * S + "px"; o.row.querySelector(".eye").textContent = "hide"; }); changes = []; L.forEach((_, i) => mark(i)); todo(); place() };
+document.getElementById("save").onclick = async () => {
+  const edits = { moves: L.map((o, i) => ({ i, file: o.l.file, label: o.l.label, dx: Math.round(o.dx), dy: Math.round(o.dy) })).filter(m => m.dx || m.dy),
+    hidden: L.map((o, i) => o.hidden ? { i, file: o.l.file, label: o.l.label } : null).filter(Boolean), changes: changes.map(c => ({ ...c, file: D.layers[c.i].file })) };
+  await fetch("save?name=edits.json", { method: "POST", body: JSON.stringify(edits, null, 1) });
+  // a quick preview of moves and hides, drawn here; Claude makes the real result
+  const [W, H] = D.size, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d");
+  const load = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s });
+  g.drawImage(await load(D.background), 0, 0, W, H);
+  for (const o of L) if (!o.hidden) g.drawImage(await load(o.l.file), o.l.x + o.dx, o.l.y + o.dy, o.l.w, o.l.h);
+  const blob = await new Promise(r => cv.toBlob(r, "image/png")); await fetch("save?name=preview.png", { method: "POST", body: blob });
+  document.getElementById("status").textContent = "Saved. Now tell Claude: apply my layer edits.";
+};
+</script></body></html>

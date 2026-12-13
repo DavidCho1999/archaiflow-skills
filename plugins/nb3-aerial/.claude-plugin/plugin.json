@@ -1,0 +1,11 @@
+{
+  "name": "nb3-aerial",
+  "version": "1.0.0-49d96a7a82ef",
+  "description": "An aerial view of your building and site",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-aerial",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

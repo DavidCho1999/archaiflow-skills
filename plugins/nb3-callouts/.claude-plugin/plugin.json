@@ -1,0 +1,11 @@
+{
+  "name": "nb3-callouts",
+  "version": "1.0.0-c007a5373801",
+  "description": "Material callouts with leader lines",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-callouts",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

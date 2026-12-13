@@ -1,0 +1,11 @@
+{
+  "name": "nb3-empty-room",
+  "version": "1.0.0-8163845b8c18",
+  "description": "Empty the room, keep the architecture",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-empty-room",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

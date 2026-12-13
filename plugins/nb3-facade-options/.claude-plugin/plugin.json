@@ -1,0 +1,11 @@
+{
+  "name": "nb3-facade-options",
+  "version": "1.0.0-c6a8dc9ebf61",
+  "description": "Three facade materials side by side",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-facade-options",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

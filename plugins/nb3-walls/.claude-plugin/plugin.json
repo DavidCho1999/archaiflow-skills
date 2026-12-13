@@ -1,0 +1,11 @@
+{
+  "name": "nb3-walls",
+  "version": "1.0.0-16d35aa56e76",
+  "description": "Change only the walls, nothing else moves",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-walls",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

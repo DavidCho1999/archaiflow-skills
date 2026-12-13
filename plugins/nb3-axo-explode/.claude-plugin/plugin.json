@@ -1,0 +1,11 @@
+{
+  "name": "nb3-axo-explode",
+  "version": "1.0.0-51868b82c179",
+  "description": "Exploded axonometric with real materials",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-axo-explode",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

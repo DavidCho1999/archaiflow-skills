@@ -1,0 +1,11 @@
+{
+  "name": "nb3-presentation",
+  "version": "1.0.0-27814932f122",
+  "description": "A presentation board from your views",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-presentation",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

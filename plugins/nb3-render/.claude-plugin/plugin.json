@@ -1,0 +1,11 @@
+{
+  "name": "nb3-render",
+  "version": "1.0.0-a46f19fa2ad6",
+  "description": "Turn any Revit 3D view into a photo-real render",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-render",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "nb3-white-card",
+  "version": "1.0.0-0949335496c8",
+  "description": "White card model look",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-white-card",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

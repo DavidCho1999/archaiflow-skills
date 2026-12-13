@@ -1,0 +1,11 @@
+{
+  "name": "layers",
+  "version": "1.0.0-189f6792f6d0",
+  "description": "Split a Revit render into layers, then move or recolour one layer",
+  "homepage": "https://archaiflow.com/templates/skills/layers",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

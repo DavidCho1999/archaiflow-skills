@@ -1,0 +1,11 @@
+{
+  "name": "nb3-detail-set",
+  "version": "1.0.0-b787ec811a1d",
+  "description": "Several details in the same textures",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-detail-set",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

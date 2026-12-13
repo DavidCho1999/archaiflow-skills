@@ -1,0 +1,11 @@
+{
+  "name": "nb3-title",
+  "version": "1.0.0-8ec87e9da012",
+  "description": "An editable title on your render",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-title",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

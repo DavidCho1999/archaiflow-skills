@@ -1,0 +1,11 @@
+{
+  "name": "visualization",
+  "version": "1.0.0-b91f1e658cf3",
+  "description": "Every Visualization tool in one plugin: 35 skills, 0 agents and 0 commands for architecture practice.",
+  "homepage": "https://archaiflow.com/templates/visualization",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

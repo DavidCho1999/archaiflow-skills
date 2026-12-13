@@ -1,0 +1,11 @@
+{
+  "name": "nb3-people",
+  "version": "1.0.0-dbf807170e6f",
+  "description": "Add people at the right scale",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-people",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

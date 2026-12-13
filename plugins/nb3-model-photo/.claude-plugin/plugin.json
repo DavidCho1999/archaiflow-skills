@@ -1,0 +1,11 @@
+{
+  "name": "nb3-model-photo",
+  "version": "1.0.0-77795a444ebe",
+  "description": "A photo of a physical model",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-model-photo",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "nb3-material-board",
+  "version": "1.0.0-a076b2c7b04d",
+  "description": "A material board for one facade",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-material-board",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "nb3-furnish",
+  "version": "1.0.0-54c51a9177d5",
+  "description": "Furnish the rooms by their use",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-furnish",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

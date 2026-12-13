@@ -1,0 +1,11 @@
+{
+  "name": "nb3-plan-diagram",
+  "version": "1.0.0-58ebfee3f085",
+  "description": "A plan diagram by room type, in soft colours",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-plan-diagram",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

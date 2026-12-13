@@ -1,0 +1,11 @@
+{
+  "name": "nb3-seasons",
+  "version": "1.0.0-250b0d1388af",
+  "description": "The same view in four seasons",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-seasons",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

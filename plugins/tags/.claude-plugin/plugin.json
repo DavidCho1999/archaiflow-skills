@@ -1,0 +1,11 @@
+{
+  "name": "tags",
+  "version": "1.0.0-6e8a2f4b971c",
+  "description": "Tag a Revit detail with its materials using Nano Banana 3, as editable text",
+  "homepage": "https://archaiflow.com/templates/skills/tags",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

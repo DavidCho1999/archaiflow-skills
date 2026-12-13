@@ -1,0 +1,11 @@
+{
+  "name": "nb3-site-context",
+  "version": "1.0.0-90e2abc68f82",
+  "description": "Your building with quiet white massing around it",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-site-context",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

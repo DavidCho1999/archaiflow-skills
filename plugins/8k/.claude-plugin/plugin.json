@@ -1,0 +1,11 @@
+{
+  "name": "8k",
+  "version": "1.0.0-cdec5f079a56",
+  "description": "Render a Revit view with Nano Banana 3 and upscale it to 8K",
+  "homepage": "https://archaiflow.com/templates/skills/8k",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

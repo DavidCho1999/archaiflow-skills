@@ -1,0 +1,11 @@
+{
+  "name": "nb3-background",
+  "version": "1.0.0-394e5136d6ef",
+  "description": "New background, same building",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-background",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

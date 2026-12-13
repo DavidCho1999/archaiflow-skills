@@ -1,0 +1,11 @@
+{
+  "name": "nb3-structure",
+  "version": "1.0.0-79f5ed2d729e",
+  "description": "Structure only, with slabs, columns and stairs",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-structure",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

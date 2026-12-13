@@ -1,0 +1,11 @@
+{
+  "name": "nb3-detail",
+  "version": "1.0.0-4872ae43e9c8",
+  "description": "A rendered construction detail, labels kept",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-detail",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

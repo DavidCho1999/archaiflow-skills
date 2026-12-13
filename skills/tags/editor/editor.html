@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tags</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Jost:wght@500;600;700&family=EB+Garamond:wght@500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:#f6f5f1;color:#1d1d1d;display:grid;grid-template-columns:270px 1fr;height:100vh}
+aside{background:#fff;border-right:1px solid #e4e1da;padding:14px 16px;overflow:auto}
+h1{font-size:15px;margin:0 0 4px}p.s{margin:0 0 14px;font-size:12px;color:#777}
+label{font-size:12px;color:#777;display:block;margin:12px 0 4px}
+select,input[type=text],input[type=number]{width:100%;border:1px solid #d8d5cd;border-radius:8px;padding:8px 10px;font-size:14px;background:#fff}
+.cl{display:flex;gap:8px;align-items:center}.cl input[type=color]{width:44px;height:36px;border:1px solid #d8d5cd;border-radius:8px;padding:2px;background:#fff}
+.sw{display:flex;gap:6px;margin-top:6px}.sw i{width:22px;height:22px;border-radius:6px;cursor:pointer;border:1px solid #0002}
+button.b{border:0;border-radius:8px;padding:10px 12px;font-weight:600;cursor:pointer;font-size:13px;width:100%;margin-top:16px}
+.pri{background:#c96442;color:#fff}.sec{background:#efeee9;color:#1d1d1d;margin-top:8px}
+#status{font-size:12px;color:#2d6e4a;margin-top:8px;min-height:16px}
+#tl{font-size:13px;margin-top:6px;line-height:1.5}#tl div{padding:3px 6px;border-radius:6px;cursor:pointer}#tl div:hover{background:#f3f2ee}#tl div.on{background:#1d1d1d;color:#fff}
+main{position:relative;overflow:auto;display:flex;align-items:center;justify-content:center}
+#wrap{position:relative;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.18);transform-origin:0 0}
+#wrap svg{display:block}
+svg text{cursor:move}
+svg text.on{outline:none}
+#hl{fill:none;stroke:#c96442;stroke-width:3;pointer-events:none}
+#ed{position:absolute;display:none;border:2px solid #c96442;border-radius:6px;padding:2px 6px;background:#fff;font-size:16px;z-index:5}
+#zoom{position:absolute;right:14px;bottom:12px;display:flex;gap:6px}#zoom button{border:0;background:#fff;border-radius:8px;padding:6px 10px;box-shadow:0 1px 3px #0003;cursor:pointer;font-weight:600}
+#tip{position:absolute;left:16px;bottom:14px;font-size:12px;color:#888}
+</style></head><body>
+<aside><h1>Tags</h1><p class="s">Drag a tag to move it. Double-click to retype. The leader follows; its point stays on the material.</p>
+<label>Font</label><select id="font"><option value="Inter">Inter</option><option value="Jost" selected>Futura style (Jost)</option><option value="EB Garamond">Garamond</option><option value="Arial">Arial</option><option value="Roboto Mono">Mono</option></select>
+<label>Size</label><input type="number" id="size" min="10" max="60" value="19">
+<label>Colour (HEX)</label><div class="cl"><input type="color" id="col" value="#111111"><input type="text" id="hex" value="#111111"></div>
+<div class="sw"><i style="background:#111111" data-c="#111111"></i><i style="background:#e85d2a" data-c="#E85D2A"></i><i style="background:#1f3a5f" data-c="#1F3A5F"></i><i style="background:#2d6e4a" data-c="#2D6E4A"></i><i style="background:#ffffff" data-c="#FFFFFF"></i></div>
+<label>Tags</label><div id="tl"></div>
+<button class="b pri" id="save">Save and tell Claude</button><button class="b sec" id="reset">Reset</button>
+<div id="status"></div></aside>
+<main><div id="wrap"></div><input id="ed" type="text"><div id="zoom"><button id="zo">-</button><button id="zi">+</button></div><div id="tip">Double-click a tag to retype it.</div></main>
+<script>
+const wrap = document.getElementById("wrap"), ed = document.getElementById("ed");
+let svg, texts = [], lines = [], dots = [], orig = "", Z = 1, cur = -1;
+const SRC = new URLSearchParams(location.search).get("svg") || "tags.svg";
+fetch(SRC).then(r => r.text()).then(t => { orig = t; load(t) });
+function load(t) {
+  // DOMParser keeps the SVG namespace even when the file uses a prefix (ns0:svg)
+  const doc = new DOMParser().parseFromString(t, "image/svg+xml");
+  wrap.innerHTML = ""; svg = document.importNode(doc.documentElement, true); wrap.appendChild(svg);
+  const vb = svg.viewBox.baseVal, m = document.querySelector("main");
+  const W = vb && vb.width ? vb.width : svg.width.baseVal.value, H = vb && vb.height ? vb.height : svg.height.baseVal.value;
+  const fit = Math.min((m.clientWidth - 60) / W, (m.clientHeight - 60) / H);
+  svg.setAttribute("width", W * fit); svg.setAttribute("height", H * fit); Z = 1; wrap.style.transform = "";
+  const all = tag => [...svg.getElementsByTagNameNS("http://www.w3.org/2000/svg", tag)];
+  texts = all("text"); lines = all("line"); dots = all("circle");
+  // pair each text with the line whose end is nearest to it (that end follows the text)
+  texts.forEach(tx => {
+    const b = tx.getBBox(); let best = null, bd = 1e9;
+    lines.forEach(l => { for (const e of ["1", "2"]) { const x = +l.getAttribute("x" + e), y = +l.getAttribute("y" + e); const d = Math.hypot(x - (tx.getAttribute("text-anchor") === "end" ? b.x + b.width : b.x), y - (b.y + b.height / 2)); if (d < bd) { bd = d; best = { l, e } } } });
+    tx._lead = bd < 80 ? best : null;
+  });
+  const tl = document.getElementById("tl"); tl.innerHTML = "";
+  texts.forEach((tx, i) => { const d = document.createElement("div"); d.textContent = tx.textContent; d.onclick = () => pick(i); tl.appendChild(d); tx._row = d;
+    tx.addEventListener("pointerdown", e => drag(e, i)); tx.addEventListener("dblclick", () => edit(i)) });
+  const s0 = texts[0]; if (s0) { const cs = getComputedStyle(s0); document.getElementById("size").value = Math.round(parseFloat(cs.fontSize)) || 19 }
+  const hl = document.createElementNS("http://www.w3.org/2000/svg", "rect"); hl.id = "hl"; hl.setAttribute("rx", 6); hl.style.display = "none"; svg.appendChild(hl);
+}
+function pick(i) { cur = i; texts.forEach((t, k) => t._row.classList.toggle("on", k === i)); box() }
+function box() { const hl = svg.querySelector("#hl"); if (cur < 0) { hl.style.display = "none"; return } const b = texts[cur].getBBox(); Object.assign(hl.style, { display: "" }); hl.setAttribute("x", b.x - 8); hl.setAttribute("y", b.y - 5); hl.setAttribute("width", b.width + 16); hl.setAttribute("height", b.height + 10) }
+function pt(e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()) }
+function drag(e, i) {
+  e.preventDefault(); pick(i); const tx = texts[i], p0 = pt(e), x0 = +tx.getAttribute("x"), y0 = +tx.getAttribute("y");
+  const L = tx._lead, lx0 = L ? +L.l.getAttribute("x" + L.e) : 0, ly0 = L ? +L.l.getAttribute("y" + L.e) : 0;
+  const tsp = [...tx.getElementsByTagNameNS("http://www.w3.org/2000/svg", "tspan")].map(s => [s, +s.getAttribute("x")]);
+  const mv = ev => { const p = pt(ev), dx = p.x - p0.x, dy = p.y - p0.y; tx.setAttribute("x", x0 + dx); tx.setAttribute("y", y0 + dy); tsp.forEach(([s, sx]) => s.setAttribute("x", sx + dx));
+    if (L) { L.l.setAttribute("x" + L.e, lx0 + dx); L.l.setAttribute("y" + L.e, ly0 + dy) } box() };
+  const up = () => { window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up) };
+  window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up);
+}
+function edit(i) {
+  pick(i); const tx = texts[i], r = tx.getBoundingClientRect(), mr = document.querySelector("main").getBoundingClientRect();
+  Object.assign(ed.style, { display: "block", left: (r.left - mr.left + document.querySelector("main").scrollLeft - 8) + "px", top: (r.top - mr.top - 6) + "px", width: Math.max(220, r.width + 60) + "px" });
+  ed.value = tx.textContent; ed.focus(); ed.select();
+  ed.onkeydown = e => { if (e.key === "Enter") done(); if (e.key === "Escape") { ed.style.display = "none" } };
+  ed.onblur = done;
+  function done() { if (ed.style.display === "none") return; tx.textContent = ed.value; tx._row.textContent = ed.value; ed.style.display = "none"; box() }
+}
+function style() {
+  const f = document.getElementById("font").value, s = document.getElementById("size").value, c = document.getElementById("hex").value;
+  texts.forEach(t => { t.style.fontFamily = `'${f}', sans-serif`; t.style.fontSize = s + "px"; t.setAttribute("fill", c); t.style.fill = c }); box();
+}
+document.getElementById("font").onchange = style; document.getElementById("size").oninput = style;
+document.getElementById("col").oninput = e => { document.getElementById("hex").value = e.target.value.toUpperCase(); style() };
+document.getElementById("hex").onchange = e => { const v = e.target.value.trim(); if (/^#[0-9a-f]{6}$/i.test(v)) { document.getElementById("col").value = v; style() } };
+document.querySelectorAll(".sw i").forEach(i => i.onclick = () => { document.getElementById("hex").value = i.dataset.c; document.getElementById("col").value = i.dataset.c.toLowerCase(); style() });
+document.getElementById("zi").onclick = () => { Z = Math.min(4, Z * 1.4); wrap.style.transform = `scale(${Z})` };
+document.getElementById("zo").onclick = () => { Z = Math.max(1, Z / 1.4); wrap.style.transform = Z === 1 ? "" : `scale(${Z})` };
+document.getElementById("reset").onclick = () => load(orig);
+document.getElementById("save").onclick = async () => {
+  const hl = svg.querySelector("#hl"); hl && hl.remove();
+  const out = svg.cloneNode(true); out.removeAttribute("width"); out.removeAttribute("height");
+  const f = document.getElementById("font").value;
+  const st = document.createElementNS("http://www.w3.org/2000/svg", "style"); st.textContent = `@import url('https://fonts.googleapis.com/css2?family=${f.replace(/ /g, "+")}:wght@500;600;700&display=swap');`; out.insertBefore(st, out.firstChild);
+  await fetch("save?name=tags_edited.svg", { method: "POST", body: new XMLSerializer().serializeToString(out) });
+  svg.appendChild(hl || document.createElementNS("http://www.w3.org/2000/svg", "rect"));
+  document.getElementById("status").textContent = "Saved as tags_edited.svg. Tell Claude: save my tags as PDF.";
+};
+</script></body></html>

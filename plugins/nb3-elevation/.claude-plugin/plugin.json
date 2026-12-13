@@ -1,0 +1,11 @@
+{
+  "name": "nb3-elevation",
+  "version": "1.0.0-9647f23a3664",
+  "description": "Elevations and sections in real materials",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-elevation",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

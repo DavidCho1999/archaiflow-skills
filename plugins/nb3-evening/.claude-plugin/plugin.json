@@ -1,0 +1,11 @@
+{
+  "name": "nb3-evening",
+  "version": "1.0.0-87ecc14dafab",
+  "description": "Evening light, warm windows",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-evening",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "nb3-night",
+  "version": "1.0.0-31663de2fd7e",
+  "description": "Night view with lit windows",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-night",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

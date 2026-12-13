@@ -1,0 +1,11 @@
+{
+  "name": "nb3-sun",
+  "version": "1.0.0-a4ce8da814f8",
+  "description": "Sun and shadows for a date and time",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-sun",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

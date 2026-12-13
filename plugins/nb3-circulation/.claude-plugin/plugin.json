@@ -1,0 +1,11 @@
+{
+  "name": "nb3-circulation",
+  "version": "1.0.0-8654661024cf",
+  "description": "Circulation and exit arrows, only on corridors",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-circulation",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

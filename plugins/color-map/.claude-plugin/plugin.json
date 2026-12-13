@@ -1,0 +1,11 @@
+{
+  "name": "color-map",
+  "version": "1.0.0-0c8dbcdf6857",
+  "description": "Paint a Revit floor plan room by room with Nano Banana 3, lines kept",
+  "homepage": "https://archaiflow.com/templates/skills/color-map",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

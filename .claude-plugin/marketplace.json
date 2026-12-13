@@ -16,6 +16,13 @@
       "category": "bundle"
     },
     {
+      "name": "visualization",
+      "source": "./bundles/visualization",
+      "description": "Every Visualization tool in one plugin: 35 skills, 0 agents and 0 commands for architecture practice.",
+      "version": "1.0.0-b91f1e658cf3",
+      "category": "bundle"
+    },
+    {
       "name": "code-life-safety",
       "source": "./bundles/code-life-safety",
       "description": "Every Code & Zoning tool in one plugin: 31 skills, 9 agents and 18 commands for architecture practice.",
@@ -49,6 +56,13 @@
       "description": "Every Business tool in one plugin: 23 skills, 2 agents and 6 commands for architecture practice.",
       "version": "1.0.0-612dedf7d4b9",
       "category": "bundle"
+    },
+    {
+      "name": "8k",
+      "source": "./plugins/8k",
+      "description": "Render a Revit view with Nano Banana 3 and upscale it to 8K",
+      "version": "1.0.0-cdec5f079a56",
+      "category": "skill"
     },
     {
       "name": "ada-tracker",
@@ -230,6 +244,13 @@
       "source": "./plugins/code-reader",
       "description": "Turn a code section into the requirements it actually contains",
       "version": "1.0.0-e6aa4098490a",
+      "category": "skill"
+    },
+    {
+      "name": "color-map",
+      "source": "./plugins/color-map",
+      "description": "Paint a Revit floor plan room by room with Nano Banana 3, lines kept",
+      "version": "1.0.0-0c8dbcdf6857",
       "category": "skill"
     },
     {
@@ -744,6 +765,13 @@
       "category": "skill"
     },
     {
+      "name": "layers",
+      "source": "./plugins/layers",
+      "description": "Split a Revit render into layers, then move or recolour one layer",
+      "version": "1.0.0-189f6792f6d0",
+      "category": "skill"
+    },
+    {
       "name": "leak-triage",
       "source": "./plugins/leak-triage",
       "description": "Find out which water this is before anyone opens anything up",
@@ -804,6 +832,223 @@
       "source": "./plugins/model-health-audit",
       "description": "Audit a BIM model for the habits that make it slow, wrong, or unshareable",
       "version": "1.0.0-69650d4610a1",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-aerial",
+      "source": "./plugins/nb3-aerial",
+      "description": "An aerial view of your building and site",
+      "version": "1.0.0-49d96a7a82ef",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-axo-explode",
+      "source": "./plugins/nb3-axo-explode",
+      "description": "Exploded axonometric with real materials",
+      "version": "1.0.0-51868b82c179",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-background",
+      "source": "./plugins/nb3-background",
+      "description": "New background, same building",
+      "version": "1.0.0-394e5136d6ef",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-blueprint",
+      "source": "./plugins/nb3-blueprint",
+      "description": "Blueprint, white lines on blue",
+      "version": "1.0.0-e377c7cbadf0",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-callouts",
+      "source": "./plugins/nb3-callouts",
+      "description": "Material callouts with leader lines",
+      "version": "1.0.0-c007a5373801",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-circulation",
+      "source": "./plugins/nb3-circulation",
+      "description": "Circulation and exit arrows, only on corridors",
+      "version": "1.0.0-8654661024cf",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-detail",
+      "source": "./plugins/nb3-detail",
+      "description": "A rendered construction detail, labels kept",
+      "version": "1.0.0-4872ae43e9c8",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-detail-3d",
+      "source": "./plugins/nb3-detail-3d",
+      "description": "A 3D cut-away of a detail",
+      "version": "1.0.0-81299b67150f",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-detail-set",
+      "source": "./plugins/nb3-detail-set",
+      "description": "Several details in the same textures",
+      "version": "1.0.0-b787ec811a1d",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-elevation",
+      "source": "./plugins/nb3-elevation",
+      "description": "Elevations and sections in real materials",
+      "version": "1.0.0-9647f23a3664",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-empty-room",
+      "source": "./plugins/nb3-empty-room",
+      "description": "Empty the room, keep the architecture",
+      "version": "1.0.0-8163845b8c18",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-evening",
+      "source": "./plugins/nb3-evening",
+      "description": "Evening light, warm windows",
+      "version": "1.0.0-87ecc14dafab",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-facade-options",
+      "source": "./plugins/nb3-facade-options",
+      "description": "Three facade materials side by side",
+      "version": "1.0.0-c6a8dc9ebf61",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-furnish",
+      "source": "./plugins/nb3-furnish",
+      "description": "Furnish the rooms by their use",
+      "version": "1.0.0-54c51a9177d5",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-material-board",
+      "source": "./plugins/nb3-material-board",
+      "description": "A material board for one facade",
+      "version": "1.0.0-a076b2c7b04d",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-model-photo",
+      "source": "./plugins/nb3-model-photo",
+      "description": "A photo of a physical model",
+      "version": "1.0.0-77795a444ebe",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-move",
+      "source": "./plugins/nb3-move",
+      "description": "Move one object, the room fills in behind it",
+      "version": "1.0.0-c0c3ce40e2ae",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-night",
+      "source": "./plugins/nb3-night",
+      "description": "Night view with lit windows",
+      "version": "1.0.0-31663de2fd7e",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-people",
+      "source": "./plugins/nb3-people",
+      "description": "Add people at the right scale",
+      "version": "1.0.0-dbf807170e6f",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-plan-diagram",
+      "source": "./plugins/nb3-plan-diagram",
+      "description": "A plan diagram by room type, in soft colours",
+      "version": "1.0.0-58ebfee3f085",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-presentation",
+      "source": "./plugins/nb3-presentation",
+      "description": "A presentation board from your views",
+      "version": "1.0.0-27814932f122",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-remove",
+      "source": "./plugins/nb3-remove",
+      "description": "Take one object out",
+      "version": "1.0.0-045ff65b8410",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-render",
+      "source": "./plugins/nb3-render",
+      "description": "Turn any Revit 3D view into a photo-real render",
+      "version": "1.0.0-a46f19fa2ad6",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-seasons",
+      "source": "./plugins/nb3-seasons",
+      "description": "The same view in four seasons",
+      "version": "1.0.0-250b0d1388af",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-site-context",
+      "source": "./plugins/nb3-site-context",
+      "description": "Your building with quiet white massing around it",
+      "version": "1.0.0-90e2abc68f82",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-snow",
+      "source": "./plugins/nb3-snow",
+      "description": "Winter snow on the roof and site",
+      "version": "1.0.0-3054408feecb",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-structure",
+      "source": "./plugins/nb3-structure",
+      "description": "Structure only, with slabs, columns and stairs",
+      "version": "1.0.0-79f5ed2d729e",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-sun",
+      "source": "./plugins/nb3-sun",
+      "description": "Sun and shadows for a date and time",
+      "version": "1.0.0-a4ce8da814f8",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-title",
+      "source": "./plugins/nb3-title",
+      "description": "An editable title on your render",
+      "version": "1.0.0-8ec87e9da012",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-walls",
+      "source": "./plugins/nb3-walls",
+      "description": "Change only the walls, nothing else moves",
+      "version": "1.0.0-16d35aa56e76",
+      "category": "skill"
+    },
+    {
+      "name": "nb3-white-card",
+      "source": "./plugins/nb3-white-card",
+      "description": "White card model look",
+      "version": "1.0.0-0949335496c8",
       "category": "skill"
     },
     {
@@ -1133,6 +1378,13 @@
       "source": "./plugins/survey-review",
       "description": "Read a survey for what it does not say, before you design against it",
       "version": "1.0.0-7bb315fd3202",
+      "category": "skill"
+    },
+    {
+      "name": "tags",
+      "source": "./plugins/tags",
+      "description": "Tag a Revit detail with its materials using Nano Banana 3, as editable text",
+      "version": "1.0.0-6e8a2f4b971c",
       "category": "skill"
     },
     {

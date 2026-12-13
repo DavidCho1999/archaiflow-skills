@@ -1,0 +1,11 @@
+{
+  "name": "nb3-detail-3d",
+  "version": "1.0.0-81299b67150f",
+  "description": "A 3D cut-away of a detail",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-detail-3d",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

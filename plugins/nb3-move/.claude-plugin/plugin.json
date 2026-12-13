@@ -1,0 +1,11 @@
+{
+  "name": "nb3-move",
+  "version": "1.0.0-c0c3ce40e2ae",
+  "description": "Move one object, the room fills in behind it",
+  "homepage": "https://archaiflow.com/templates/skills/nb3-move",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}
