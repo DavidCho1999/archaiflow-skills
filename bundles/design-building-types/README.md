@@ -1,6 +1,6 @@
 # Design
 
-Every Design tool in one plugin: 36 skills, 19 agents and 1 command for architecture practice.
+Every Design tool in one plugin: 37 skills, 19 agents and 1 command for architecture practice.
 
 ## Skills
 
@@ -39,6 +39,7 @@ Every Design tool in one plugin: 36 skills, 19 agents and 1 command for architec
 - **Space Program**: Track the room list, target areas, and designed areas as they move
 - **Stacking Diagram**: Stack the programme against what the floor plate and the core will actually take
 - **Test Fit**: Run the arithmetic on what fits a site under your limits
+- **To Massing**: Six white study panels showing how the open Revit model's shape comes together
 - **View Analysis**: Work out what each room sees, and what protects it
 
 ## Agents

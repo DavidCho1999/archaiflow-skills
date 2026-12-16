@@ -1,6 +1,6 @@
 # Code & Zoning
 
-Every Code & Zoning tool in one plugin: 31 skills, 9 agents and 18 commands for architecture practice.
+Every Code & Zoning tool in one plugin: 33 skills, 9 agents and 18 commands for architecture practice.
 
 ## Skills
 
@@ -32,6 +32,8 @@ Every Code & Zoning tool in one plugin: 31 skills, 9 agents and 18 commands for 
 - **Standard Reader**: Read a referenced standard for what it covers and what it does not
 - **Submission Reader**: Read what an authority sent back and say what it actually requires
 - **Survey Review**: Read a survey for what it does not say, before you design against it
+- **To Context**: Build the real buildings, roads and trees around the open Revit model
+- **To Site Plan**: Turn the open Revit model into a site plan of its real place, streets named
 - **Variance Request Builder**: Build the case for a variance against the findings the board has to make
 - **Wind Snow Lookup**: Assemble the site hazard criteria a design needs
 - **Zoning Summary**: Turn a parcel lookup into a zoning summary for early design

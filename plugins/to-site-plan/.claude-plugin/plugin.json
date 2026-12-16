@@ -1,0 +1,11 @@
+{
+  "name": "to-site-plan",
+  "version": "1.0.0-9c13d767d56f",
+  "description": "Turn the open Revit model into a site plan of its real place, streets named",
+  "homepage": "https://archaiflow.com/templates/skills/to-site-plan",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

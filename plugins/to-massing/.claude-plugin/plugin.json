@@ -1,0 +1,11 @@
+{
+  "name": "to-massing",
+  "version": "1.0.0-b4b3bd9c3bd3",
+  "description": "Six white study panels showing how the open Revit model's shape comes together",
+  "homepage": "https://archaiflow.com/templates/skills/to-massing",
+  "author": {
+    "name": "AI Architecture Lab",
+    "url": "https://archaiflow.com"
+  },
+  "license": "MIT"
+}

@@ -1,6 +1,6 @@
 # Claude Code for Architecture
 
-201 skills, 47 agents and 54 commands for architecture work. Browse them at [archaiflow.com/templates](https://archaiflow.com/templates).
+204 skills, 47 agents and 54 commands for architecture work. Browse them at [archaiflow.com/templates](https://archaiflow.com/templates).
 
 Follow [@arch_ai_lab](https://instagram.com/arch_ai_lab) on Instagram for new tools and short how-to videos.
 

@@ -11,8 +11,8 @@
     {
       "name": "design-building-types",
       "source": "./bundles/design-building-types",
-      "description": "Every Design tool in one plugin: 36 skills, 19 agents and 1 command for architecture practice.",
-      "version": "1.0.0-1f032482d8cc",
+      "description": "Every Design tool in one plugin: 37 skills, 19 agents and 1 command for architecture practice.",
+      "version": "1.0.0-cec88fe4c601",
       "category": "bundle"
     },
     {
@@ -25,8 +25,8 @@
     {
       "name": "code-life-safety",
       "source": "./bundles/code-life-safety",
-      "description": "Every Code & Zoning tool in one plugin: 31 skills, 9 agents and 18 commands for architecture practice.",
-      "version": "1.0.0-24a3bcf965d0",
+      "description": "Every Code & Zoning tool in one plugin: 33 skills, 9 agents and 18 commands for architecture practice.",
+      "version": "1.0.0-30f90dbf7498",
       "category": "bundle"
     },
     {
@@ -1402,6 +1402,13 @@
       "category": "skill"
     },
     {
+      "name": "to-context",
+      "source": "./plugins/to-context",
+      "description": "Build the real buildings, roads and trees around the open Revit model",
+      "version": "1.0.0-2f743dd8470e",
+      "category": "skill"
+    },
+    {
       "name": "to-excel",
       "source": "./plugins/to-excel",
       "description": "Put the tables on a drawing, PDF or photo into a clean Excel file",
@@ -1416,10 +1423,24 @@
       "category": "skill"
     },
     {
+      "name": "to-massing",
+      "source": "./plugins/to-massing",
+      "description": "Six white study panels showing how the open Revit model's shape comes together",
+      "version": "1.0.0-b4b3bd9c3bd3",
+      "category": "skill"
+    },
+    {
       "name": "to-ppt",
       "source": "./plugins/to-ppt",
       "description": "Turn a drawing set PDF into an easy-to-read PowerPoint, sheet by sheet",
       "version": "1.0.0-fd87a4208afd",
+      "category": "skill"
+    },
+    {
+      "name": "to-site-plan",
+      "source": "./plugins/to-site-plan",
+      "description": "Turn the open Revit model into a site plan of its real place, streets named",
+      "version": "1.0.0-9c13d767d56f",
       "category": "skill"
     },
     {
